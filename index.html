@@ -1,0 +1,748 @@
+<!DOCTYPE HTML>
+<!--
+	Massively by HTML5 UP (modified)
+-->
+<html>
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+	<title>Romerie Portfolio</title>
+
+	<link rel="stylesheet" href="assets/css/main.css" />
+	<link rel="stylesheet" href="style.css" />
+	<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+
+	<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+
+	<link rel="icon" type="image/png" href="images/favion.png">
+
+	<!-- Fullscreen viewer CSS -->
+	<style>
+		/* Modal overlay */
+		#imageModal {
+			display: none;
+			position: fixed;
+			inset: 0;
+			z-index: 9999;
+			background: rgba(0,0,0,0.92);
+			justify-content: center;
+			align-items: center;
+			overflow: hidden;
+		}
+
+		/* Container for animated slide */
+		#imageModal .viewport {
+			position: relative;
+			width: 100%;
+			height: 100%;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			overflow: hidden;
+			touch-action: none;
+		}
+
+		/* Image wrapper to enable transforms & transitions */
+		#imageModal .slide {
+			position: absolute;
+			will-change: transform, opacity;
+			transition: transform 350ms cubic-bezier(.22,.9,.32,1), opacity 250ms ease;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			inset: 0;
+		}
+
+		#imageModal .slide img {
+			max-width: 95%;
+			max-height: 95%;
+			object-fit: contain;
+			border-radius: 6px;
+			user-select: none;
+			pointer-events: none; /* image won't intercept pointer when we need drag handlers on wrapper */
+			transform-origin: center center;
+		}
+
+		/* Hidden/visible states for slide animations */
+		.slide.hidden-left  { transform: translateX(-120%) scale(1); opacity: 0; }
+		.slide.hidden-right { transform: translateX(120%) scale(1);  opacity: 0; }
+		.slide.visible      { transform: translateX(0) scale(1); opacity: 1; }
+
+		/* Controls */
+		#imageModal .ctrl {
+			position: absolute;
+			top: 50%;
+			transform: translateY(-50%);
+			width: 48px;
+			height: 48px;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			border-radius: 8px;
+			background: rgba(0,0,0,0.35);
+			backdrop-filter: blur(4px);
+			cursor: pointer;
+			z-index: 10010;
+			transition: background .15s;
+		}
+		#imageModal .ctrl:hover { background: rgba(255,255,255,0.06); }
+		#imageModal .ctrl-left { left: 18px; }
+		#imageModal .ctrl-right { right: 18px; }
+
+		/* Icon style (simple using CSS triangles / glyph) */
+		.ctrl svg { width: 18px; height: 18px; fill: white; }
+
+		/* Top-right close button */
+		#imageModal .closeBtn {
+			position: absolute;
+			right: 14px;
+			top: 14px;
+			width: 40px;
+			height: 40px;
+			border-radius: 7px;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			background: rgba(0,0,0,0.35);
+			cursor: pointer;
+			z-index: 10010;
+		}
+
+		/* Caption area (optional) */
+		#imageModal .caption {
+			position: absolute;
+			bottom: 18px;
+			left: 50%;
+			transform: translateX(-50%);
+			color: #fff;
+			font-size: 14px;
+			opacity: .9;
+			max-width: 90%;
+			text-align: center;
+			z-index: 10005;
+			pointer-events: none;
+		}
+
+		/* Zoom hint small */
+		#imageModal .hint {
+			position: absolute;
+			bottom: 60px;
+			right: 18px;
+			color: rgba(255,255,255,0.8);
+			font-size: 12px;
+			z-index: 10005;
+			pointer-events: none;
+		}
+
+		/* when modal visible */
+		#imageModal.show { display: flex; }
+
+		/* Disable text selection globally while viewer open */
+		body.viewer-open { user-select: none; touch-action: none; }
+
+		/* Responsive tweaks */
+		@media (max-width: 640px) {
+			#imageModal .ctrl { width: 44px; height: 44px; }
+			#imageModal .ctrl svg { width: 16px; height: 16px; }
+		}
+	</style>
+</head>
+<body>
+
+	<!-- === Your original page content (kept unchanged) === -->
+	<div id="wrapper" class="fade-in">
+		<!-- Intro -->
+		<div id="intro">
+			<h1><img src="images/—Pngtree—vector arabic islamic calligraphy of_5948360.png" alt="Ro Merie Logo" style="max-width:220px"></h1>
+			<p style="font-size:30px;">مصممة أغلفة كتب، روايات ومجلات</p>
+			<ul class="actions"><li><a href="#header" class="button icon solid solo fa-arrow-down scrolly">Continue</a></li></ul>
+		</div>
+
+		<header id="header"><a href="index.html" class="logo">Ro Merie</a></header>
+
+		<nav id="nav"> 
+			<!-- ul class="links">
+				<li class="active"><a href="index.html">This is Massively</a></li>
+
+			</ul -->
+			<ul class="icons">
+				<li><a href="https://www.facebook.com/Roomerie" target="_blank" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
+				<li><a href="#" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
+				<li><a href="#" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
+			</ul>	
+		</nav>
+
+		<div id="main">
+			<!-- Featured Post --
+			<article class="post featured">
+				<header class="major">
+					<span class="date">April 25, 2017</span>
+					<h2><a href="#">And this is a<br>massive headline</a></h2>
+					<p>مرحبا.</p>
+				</header>
+				<a href="#" class="image main"><img src="images/pic01.jpg" alt="" /></a>
+				<ul class="actions special"><li><a href="#" class="button large">Full Story</a></li></ul>
+			</article>
+			-->
+
+			<!-- Posts -->
+			<section class="posts">
+				<article>
+					<header><h2><a href="#">الحل في عناق</a></h2></header>
+					<a href="#" class="image fit"><img src="images/pic02.jpg" alt="" /></a>
+				</article>
+				<article>
+					<header><h2><a href="#">التناسق في الجملة العربية بين القاعدة والنص</a></h2></header>
+					<a href="#" class="image fit"><img src="images/pic03.jpg" alt="" /></a>
+				</article>
+				<article>
+					<header><h2><a href="#">بين الألم والأمل</a></h2></header>
+					<a href="#" class="image fit"><img src="images/pic04.jpg" alt="" /></a>
+				</article>
+				<article>
+					<header><h2><a href="#">البيوتكنولوجيا ومستقبل الإنسان</a></h2></header>
+					<a href="#" class="image fit"><img src="images/pic05.jpg" alt="" /></a>
+				</article>
+				<article>
+					<header><h2><a href="#">الساعات الــ24 الأخيرة</a></h2></header>
+					<a href="#" class="image fit"><img src="images/pic06.jpg" alt="" /></a>
+				</article>
+				<article>
+					<header><h2><a href="#">ملامح النور والعتمة</a></h2></header>
+					<a href="#" class="image fit"><img src="images/pic07.jpg" alt="" /></a>
+				</article>
+				<!-- add the rest of your articles similarly -->
+			</section>
+		</div>
+	</div>
+
+
+	
+	<!-- === Fullscreen Image Viewer HTML === -->
+	<div id="imageModal" aria-hidden="true">
+		<div class="viewport" role="dialog" aria-modal="true" aria-label="Image viewer">
+			<!-- slide elements will be created dynamically -->
+			<div class="slide visible" data-index="-1" style="display:none;">
+				<img src="" alt="">
+			</div>
+		</div>
+
+		<!-- Left / Right controls -->
+		<div class="ctrl ctrl-left" data-action="prev" title="Previous">
+			<svg viewBox="0 0 24 24"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+		</div>
+		<div class="ctrl ctrl-right" data-action="next" title="Next">
+			<svg viewBox="0 0 24 24"><path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
+		</div>
+
+		<!-- Close -->
+		<div class="closeBtn" data-action="close" title="Close">
+			<svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+		</div>
+
+		<div class="caption" aria-hidden="true"></div>
+	</div>
+
+				<!-- Footer -->
+					<footer id="footer">
+						<section>
+							<form action="https://formsubmit.co/roomerie@gmail.com" method="POST">
+								<div class="fields">
+									<div class="field">
+										<label for="name">Name</label>
+										<input type="text" name="name" id="name" />
+									</div>
+									<div class="field">
+										<label for="email">Email</label>
+										<input type="text" name="email" id="email" />
+									</div>
+									<div class="field">
+										<label for="whatsapp">WhatsApp Number</label>
+										<input type="text" name="whatsapp" id="whatsapp" placeholder="+213 6XX XX XX XX" />
+									</div>
+									<div class="field">
+										<label for="message">Message</label>
+										<textarea name="message" id="message" rows="3"></textarea>
+									</div>
+								</div>
+								<ul class="actions">
+									<li><input type="submit" value="Send Message" /></li>
+								</ul>
+							</form>
+						</section>
+						<section class="split contact">
+							<section class="alt">
+								<h3>Address</h3>
+								<p>Ibn Badis, 13005, Remchi, Tlemcen, Algeria</p>
+							</section>
+							<section>
+								<h3>Phone</h3>
+								<p><a href="#">+213 (0) 558 399 887</a></p>
+							</section>
+							<section>
+								<h3>Email</h3>
+								<p><a href="#">roomerie@gmail.com</a></p>
+							</section>
+							<section>
+								<h3>Social</h3>
+								<ul class="icons alt">
+									<li><a href="https://www.facebook.com/Roomerie" target="_blank" class="icon brands alt fa-facebook-f"><span class="label">Facebook</span></a></li>
+									<li><a href="#" class="icon brands alt fa-instagram"><span class="label">Instagram</span></a></li>
+									<li><a href="#" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
+									<li><a href="https://www.behance.net/daisymai" target="_blank" class="icon brands alt fa-behance"><span class="label">Behance</span></a></li>
+								</ul>
+							</section>
+						</section>
+					</footer>
+
+				<!-- Copyright -->
+					<div id="copyright">
+						<ul><li>Design: <a href="https://www.facebook.com/ophe.lia.984349" target="_blank" >Ro Merie</a></li></ul>
+					</div>
+
+			</div>
+
+	<!-- Original scripts (keep these) -->
+	<script src="assets/js/jquery.min.js"></script>
+	<script src="assets/js/jquery.scrollex.min.js"></script>
+	<script src="assets/js/jquery.scrolly.min.js"></script>
+	<script src="assets/js/browser.min.js"></script>
+	<script src="assets/js/breakpoints.min.js"></script>
+	<script src="assets/js/util.js"></script>
+	<script src="assets/js/main.js"></script>
+
+	<!-- FULL FEATURED VIEWER SCRIPT -->
+	<script>
+	(function(){
+		// Query all images in posts and featured
+		const nodeList = document.querySelectorAll(".posts img, .post.featured img");
+		const imgs = Array.from(nodeList);
+		if (imgs.length === 0) return; // nothing to do
+
+		const modal = document.getElementById("imageModal");
+		const viewport = modal.querySelector(".viewport");
+		const captionEl = modal.querySelector(".caption");
+		const hintEl = modal.querySelector(".hint");
+		const ctrlPrev = modal.querySelector('[data-action="prev"]');
+		const ctrlNext = modal.querySelector('[data-action="next"]');
+		const closeBtn = modal.querySelector('[data-action="close"]');
+
+		let slides = []; // will hold slide elements
+		let currentIndex = 0;
+		let isOpen = false;
+
+		// Build slides (one per image) for smooth transitions
+		function buildSlides(){
+			viewport.innerHTML = ''; // clear
+			slides = imgs.map((img, idx) => {
+				const wrapper = document.createElement('div');
+				wrapper.className = 'slide hidden-right';
+				wrapper.dataset.index = idx;
+				wrapper.style.display = 'flex';
+
+				const image = document.createElement('img');
+				image.src = img.src;
+				image.alt = img.alt || '';
+				// Keep pointer-events none on img; we handle pointer on wrapper
+				wrapper.appendChild(image);
+				viewport.appendChild(wrapper);
+				return wrapper;
+			});
+		}
+
+		buildSlides();
+
+		// helpers
+		function showModalAt(index, direction){
+			if (index < 0) index = imgs.length - 1;
+			if (index >= imgs.length) index = 0;
+			if (index === currentIndex && !direction && isOpen) return;
+
+			// update classes for animation
+			slides.forEach((sl, i) => {
+				sl.style.transition = 'transform 350ms cubic-bezier(.22,.9,.32,1), opacity 250ms ease';
+				if (i === index) {
+					sl.classList.remove('hidden-left','hidden-right');
+					sl.classList.add('visible');
+					sl.style.zIndex = 5;
+				} else {
+					sl.classList.remove('visible');
+					// choose side depending on direction for slide animation
+					if (i < index) {
+						sl.classList.add('hidden-left');
+						sl.classList.remove('hidden-right');
+					} else {
+						sl.classList.add('hidden-right');
+						sl.classList.remove('hidden-left');
+					}
+					sl.style.zIndex = 1;
+				}
+			});
+
+			currentIndex = index;
+			updateCaption();
+			ensureModalVisible();
+			resetTransforms(slides[currentIndex]);
+		}
+
+		function ensureModalVisible(){
+			if (!isOpen) {
+				modal.classList.add('show');
+				document.body.classList.add('viewer-open');
+				isOpen = true;
+				modal.setAttribute('aria-hidden','false');
+			}
+		}
+
+		function closeModal(){
+			if (!isOpen) return;
+			modal.classList.remove('show');
+			document.body.classList.remove('viewer-open');
+			isOpen = false;
+			modal.setAttribute('aria-hidden','true');
+			// reset transforms on slides
+			slides.forEach(s => resetTransforms(s));
+		}
+
+		function updateCaption(){
+			const src = imgs[currentIndex].src;
+			const alt = imgs[currentIndex].alt || '';
+			captionEl.textContent = alt ? alt : src.replace(/^.*[\\\/]/, '');
+		}
+
+		// normalize transforms state for a slide wrapper
+		function resetTransforms(slide){
+			slide.style.transform = 'translate3d(0,0,0) scale(1)';
+			const img = slide.querySelector('img');
+			if (img) {
+				img.style.transform = 'translate3d(0,0,0) scale(1)';
+			}
+			slide._scale = 1;
+			slide._translateX = 0;
+			slide._translateY = 0;
+			slide._isPanning = false;
+		}
+
+		// open by clicking page images
+		imgs.forEach((imgEl, idx) => {
+			// prevent default anchor behaviour if wrapped in <a href="#">
+			const parentA = imgEl.closest('a[href="#"]');
+			if (parentA) {
+				parentA.addEventListener('click', e => e.preventDefault());
+			}
+			imgEl.style.cursor = 'zoom-in';
+			imgEl.addEventListener('click', (e) => {
+				e.preventDefault();
+				showModalAt(idx);
+			});
+		});
+
+		// Controls
+		ctrlPrev.addEventListener('click', (e) => { e.stopPropagation(); gotoPrev(); });
+		ctrlNext.addEventListener('click', (e) => { e.stopPropagation(); gotoNext(); });
+		closeBtn.addEventListener('click', (e) => { e.stopPropagation(); closeModal(); });
+
+		// backdrop click -> close (but not when clicking on image)
+		modal.addEventListener('click', (e) => {
+			// close only when clicking backdrop, not controls or visible image area
+			if (e.target === modal || e.target === viewport) closeModal();
+		});
+
+		// keyboard
+		window.addEventListener('keydown', (e) => {
+			if (!isOpen) return;
+			if (e.key === 'Escape') closeModal();
+			else if (e.key === 'ArrowLeft') gotoPrev();
+			else if (e.key === 'ArrowRight') gotoNext();
+		});
+
+		function gotoNext(){
+			showModalAt((currentIndex + 1) % imgs.length, 'left');
+		}
+		function gotoPrev(){
+			showModalAt((currentIndex - 1 + imgs.length) % imgs.length, 'right');
+		}
+
+		// Touch / Swipe / Zoom / Pan for each slide wrapper
+		slides.forEach((slide, idx) => {
+			let startX = 0, startY = 0, distX = 0, distY = 0;
+			let startTime = 0;
+			let lastTap = 0;
+			let isDragging = false;
+			let pinchStartDist = 0;
+			let pinchStartScale = 1;
+
+			// pointer events unify mouse/touch for panning when zoomed
+			slide.addEventListener('pointerdown', pointerDown, {passive:false});
+			window.addEventListener('pointerup', pointerUp, {passive:false});
+			slide.addEventListener('pointermove', pointerMove, {passive:false});
+
+			// prevent default double-tap to zoom on iOS
+			slide.addEventListener('touchstart', (ev) => {
+				if (ev.touches && ev.touches.length === 2) {
+					ev.preventDefault();
+				}
+			}, {passive:false});
+
+			// double-tap / double-click to toggle zoom
+			slide.addEventListener('dblclick', (e) => {
+				e.stopPropagation();
+				toggleDoubleZoom(slide);
+			});
+
+			// Touch events for pinch & swipe
+			slide.addEventListener('touchstart', function(e){
+				startTime = Date.now();
+				if (e.touches.length === 2) {
+					// pinch start
+					pinchStartDist = getDist(e.touches[0], e.touches[1]);
+					pinchStartScale = slide._scale || 1;
+				} else if (e.touches.length === 1) {
+					const now = Date.now();
+					if (now - lastTap < 300) {
+						// double-tap
+						toggleDoubleZoom(slide, e.touches[0].clientX, e.touches[0].clientY);
+						lastTap = 0;
+						e.preventDefault();
+						return;
+					}
+					lastTap = now;
+					startX = e.touches[0].clientX;
+					startY = e.touches[0].clientY;
+				}
+			}, {passive:false});
+
+			slide.addEventListener('touchmove', function(e){
+				if (e.touches.length === 2) {
+					// pinch move
+					const curDist = getDist(e.touches[0], e.touches[1]);
+					let newScale = pinchStartScale * (curDist / pinchStartDist);
+					newScale = Math.max(1, Math.min(newScale, 4));
+					applyScale(slide, newScale);
+					e.preventDefault();
+				} else if (e.touches.length === 1) {
+					// if zoomed, pan; otherwise treat as potential swipe
+					const tx = e.touches[0].clientX;
+					const ty = e.touches[0].clientY;
+					distX = tx - startX;
+					distY = ty - startY;
+
+					if (slide._scale > 1.02) {
+						// pan image
+						slide._translateX = (slide._translateX || 0) + distX;
+						slide._translateY = (slide._translateY || 0) + distY;
+						applyTranslate(slide, slide._translateX, slide._translateY);
+						startX = tx;
+						startY = ty;
+						e.preventDefault();
+					}
+				}
+			}, {passive:false});
+
+			slide.addEventListener('touchend', function(e){
+				// if quick horizontal swipe and not zoomed -> navigate
+				const elapsed = Date.now() - startTime;
+				if (Math.abs(distX) > 50 && Math.abs(distY) < 80 && slide._scale <= 1.02 && elapsed < 500) {
+					if (distX < 0) gotoNext(); else gotoPrev();
+				}
+				distX = 0; distY = 0;
+			});
+
+			// mouse wheel to zoom (desktop)
+			slide.addEventListener('wheel', function(e){
+				if (!isOpen) return;
+				e.preventDefault();
+				const delta = -e.deltaY;
+				let scale = slide._scale || 1;
+				scale += delta * 0.0015;
+				scale = Math.max(1, Math.min(scale, 4));
+				applyScale(slide, scale);
+			}, {passive:false});
+
+			// pointer handlers
+			function pointerDown(e){
+				if (e.pointerType === 'mouse' && e.button !== 0) return; // left button only
+				slide.setPointerCapture && slide.setPointerCapture(e.pointerId);
+				isDragging = true;
+				slide._startPointerX = e.clientX;
+				slide._startPointerY = e.clientY;
+			}
+
+			function pointerMove(e){
+				if (!isDragging) return;
+				if (slide._scale > 1.02) {
+					// pan
+					const dx = e.clientX - (slide._lastX || slide._startPointerX);
+					const dy = e.clientY - (slide._lastY || slide._startPointerY);
+					slide._lastX = e.clientX;
+					slide._lastY = e.clientY;
+					slide._translateX = (slide._translateX || 0) + dx;
+					slide._translateY = (slide._translateY || 0) + dy;
+					applyTranslate(slide, slide._translateX, slide._translateY);
+					e.preventDefault();
+				}
+			}
+
+			function pointerUp(e){
+				if (!isDragging) return;
+				isDragging = false;
+				slide._lastX = slide._lastY = null;
+			}
+
+			// helper functions for slide
+			function getDist(t1, t2){
+				const dx = t1.clientX - t2.clientX;
+				const dy = t1.clientY - t2.clientY;
+				return Math.sqrt(dx*dx + dy*dy);
+			}
+		});
+
+		// Toggle zoom to double-scale or reset
+		function toggleDoubleZoom(slide, cx, cy){
+			const target = slide;
+			let newScale = (target._scale && target._scale > 1.05) ? 1 : 2;
+			applyScale(target, newScale, cx, cy);
+		}
+
+		// Apply scale to a slide's image with optional focal point
+		function applyScale(slide, scale, focalX, focalY){
+			scale = Math.max(1, Math.min(scale, 4));
+			const img = slide.querySelector('img');
+			if (!img) return;
+			const prevScale = slide._scale || 1;
+			// compute focal adjustments if provided (approximate center handling)
+			if (focalX && focalY) {
+				// convert screen focal to image coordinates is complex; keep simple: adjust translate slightly
+				const rect = img.getBoundingClientRect();
+				const dx = (focalX - (rect.left + rect.width/2));
+				const dy = (focalY - (rect.top + rect.height/2));
+				slide._translateX = (slide._translateX || 0) - dx * ((scale/prevScale)-1) * 0.35;
+				slide._translateY = (slide._translateY || 0) - dy * ((scale/prevScale)-1) * 0.35;
+			}
+			slide._scale = scale;
+			// limit translate bounds lightly (optional)
+			applyTranslate(slide, slide._translateX || 0, slide._translateY || 0, scale);
+			img.style.transform = `scale(${scale})`;
+			// when scaled > 1 allow panning via pointer/touch
+			if (scale > 1.02) {
+				hintEl.style.opacity = '0.0';
+			} else {
+				hintEl.style.opacity = '1';
+				// reset translate
+				slide._translateX = 0;
+				slide._translateY = 0;
+				img.style.transform = `translate3d(0,0,0) scale(1)`;
+			}
+		}
+
+		function applyTranslate(slide, x, y, scale){
+			scale = scale || (slide._scale || 1);
+			const img = slide.querySelector('img');
+			if (!img) return;
+			// simple bounding: don't allow translations to move image too far away (soft clamp)
+			const rect = img.getBoundingClientRect();
+			const viewportW = window.innerWidth;
+			const viewportH = window.innerHeight;
+			// apply transforms
+			img.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
+			// save
+			slide._translateX = x;
+			slide._translateY = y;
+		}
+
+		// Rebuild slides on window resize (to keep sizes in check)
+		window.addEventListener('resize', () => {
+			// nothing heavy; rebuild to be safe
+			buildSlides();
+			resetTransformsForAll();
+			showModalAt(currentIndex); // refresh visible slide
+		});
+
+		function resetTransformsForAll(){
+			slides.forEach(s => resetTransforms(s));
+		}
+
+		// initial reset for slides after build
+		resetTransformsForAll();
+
+		// Support double-tap on mobile by listening to touchend on viewport (fallback)
+		let lastTouch = 0;
+		viewport.addEventListener('touchend', (e) => {
+			const now = Date.now();
+			if (now - lastTouch < 300) {
+				// double-tap: toggle zoom current slide
+				const slide = slides[currentIndex];
+				toggleDoubleZoom(slide);
+				lastTouch = 0;
+			} else {
+				lastTouch = now;
+			}
+		});
+
+		// ensure clicking on non-image area closes (but we already have modal click handler)
+		// Also prevent image click from closing: pointer-events blocked on image; but ensure safe:
+		viewport.addEventListener('click', (e) => { e.stopPropagation(); });
+
+		// Make sure slides variable updated after rebuild
+		function rebuildAndShow(index){
+			buildSlides();
+			resetTransformsForAll();
+			showModalAt(index);
+		}
+
+		// ensure slides variable is up-to-date (after buildSlides called)
+		// Call showModalAt initial if needed when user clicks
+		// (we already attach click handlers to gallery images to call showModalAt directly)
+		// But when buildSlides rebuilds, slides changed: handle that by mapping to new DOM
+		const originalShowModal = showModalAt;
+		showModalAt = function(index, direction){
+			// if slides empty rebuild
+			if (!slides || slides.length === 0) buildSlides();
+			// ensure currentIndex within bounds
+			index = (index + imgs.length) % imgs.length;
+			// assign newly created slide to variable
+			slides = Array.from(viewport.querySelectorAll('.slide'));
+			// set visible states
+			slides.forEach((s, i) => {
+				s.classList.remove('visible','hidden-left','hidden-right');
+				if (i === index) {
+					s.classList.add('visible');
+				} else if (i < index) {
+					s.classList.add('hidden-left');
+				} else {
+					s.classList.add('hidden-right');
+				}
+				resetTransforms(s);
+			});
+			currentIndex = index;
+			updateCaption();
+			ensureModalVisible();
+		};
+
+		// Initialize viewer by hiding hint after small timeout
+		window.setTimeout(() => { if (hintEl) hintEl.style.opacity = '1'; }, 300);
+	})();
+	</script>
+
+	<a href="#footer" id="contactBubble">
+    	📩
+	</a>
+
+	<script>
+	document.addEventListener("scroll", function () {
+		const bubble = document.getElementById("contactBubble");
+		const contact = document.getElementById("footer");
+
+		const rect = contact.getBoundingClientRect();
+
+		// If contact section is visible on screen, hide the bubble
+		if (rect.top < window.innerHeight && rect.bottom > 0) {
+			bubble.classList.add("hide");
+		} else {
+			bubble.classList.remove("hide");
+		}
+	});
+	</script>
+
+</body>
+</html>
